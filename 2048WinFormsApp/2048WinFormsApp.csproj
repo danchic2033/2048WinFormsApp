@@ -9,4 +9,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\2048ClassLibrery\2048ClassLibrery.csproj" />
+  </ItemGroup>
+
 </Project>

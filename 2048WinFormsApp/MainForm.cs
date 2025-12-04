@@ -246,5 +246,19 @@ namespace _2048WinFormsApp
             GenerateNumber();
             ShowScore();
         }
+
+        private void ïğàâèëàÈãğûToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var rulesScreen = new RulesForm();
+            rulesScreen.ShowDialog();
+        }
+        private void ğåñòàğòÈãğûToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Application.Restart();
+        }
+        private void âûõîäToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
     }
 }

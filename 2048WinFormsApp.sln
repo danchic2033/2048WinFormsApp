@@ -5,6 +5,8 @@ VisualStudioVersion = 17.14.36705.20 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "2048WinFormsApp", "2048WinFormsApp\2048WinFormsApp.csproj", "{5CB2A22E-A0C0-4B5D-A284-43C78B1D74CB}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "2048ClassLibrery", "2048ClassLibrery\2048ClassLibrery.csproj", "{B8B534D0-AE47-4485-BFF0-1C7B2BF8A525}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{5CB2A22E-A0C0-4B5D-A284-43C78B1D74CB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5CB2A22E-A0C0-4B5D-A284-43C78B1D74CB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5CB2A22E-A0C0-4B5D-A284-43C78B1D74CB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B8B534D0-AE47-4485-BFF0-1C7B2BF8A525}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B8B534D0-AE47-4485-BFF0-1C7B2BF8A525}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B8B534D0-AE47-4485-BFF0-1C7B2BF8A525}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B8B534D0-AE47-4485-BFF0-1C7B2BF8A525}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
