@@ -34,6 +34,8 @@
             rulesButton = new Button();
             welcomeLabel = new Label();
             resultsButton = new Button();
+            mapSizeTextBox = new TextBox();
+            mapSizeLabel = new Label();
             SuspendLayout();
             // 
             // nameLabel
@@ -83,7 +85,7 @@
             // 
             // resultsButton
             // 
-            resultsButton.Location = new Point(285, 346);
+            resultsButton.Location = new Point(285, 339);
             resultsButton.Name = "resultsButton";
             resultsButton.Size = new Size(126, 33);
             resultsButton.TabIndex = 5;
@@ -91,11 +93,29 @@
             resultsButton.UseVisualStyleBackColor = true;
             resultsButton.Click += resultsButton_Click;
             // 
+            // mapSizeTextBox
+            // 
+            mapSizeTextBox.Location = new Point(608, 145);
+            mapSizeTextBox.Name = "mapSizeTextBox";
+            mapSizeTextBox.Size = new Size(19, 23);
+            mapSizeTextBox.TabIndex = 6;
+            // 
+            // mapSizeLabel
+            // 
+            mapSizeLabel.AutoSize = true;
+            mapSizeLabel.Location = new Point(481, 150);
+            mapSizeLabel.Name = "mapSizeLabel";
+            mapSizeLabel.Size = new Size(108, 15);
+            mapSizeLabel.TabIndex = 8;
+            mapSizeLabel.Text = "Размерность поля";
+            // 
             // WelcomeForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(mapSizeLabel);
+            Controls.Add(mapSizeTextBox);
             Controls.Add(resultsButton);
             Controls.Add(welcomeLabel);
             Controls.Add(rulesButton);
@@ -116,5 +136,7 @@
         private Button rulesButton;
         private Label welcomeLabel;
         private Button resultsButton;
+        private TextBox mapSizeTextBox;
+        private Label mapSizeLabel;
     }
 }
