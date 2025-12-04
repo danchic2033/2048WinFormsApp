@@ -1,5 +1,6 @@
 using _2048ClassLibrery;
 using System.ComponentModel;
+using System.Drawing;
 
 namespace _2048WinFormsApp
 {
@@ -62,6 +63,7 @@ namespace _2048WinFormsApp
                     {
                         labelsMap[indexRow, indexColumn].Text = "4";
                     }
+                    labelsMap[indexRow, indexColumn].BackColor = GetColorByValue(labelsMap[indexRow, indexColumn].Text);
                     break;
                 }
                 if (endGame)
@@ -114,7 +116,9 @@ namespace _2048WinFormsApp
                                         var number = int.Parse(labelsMap[i, j].Text);
                                         score += number * 2;
                                         labelsMap[i, j].Text = (number * 2).ToString();
+                                        labelsMap[i, j].BackColor = GetColorByValue(labelsMap[i, j].Text);
                                         labelsMap[i, k].Text = string.Empty;
+                                        labelsMap[i, k].BackColor = GetColorByValue(labelsMap[i, k].Text);
                                     }
                                     break;
                                 }
@@ -133,7 +137,9 @@ namespace _2048WinFormsApp
                                 if (labelsMap[i, k].Text != string.Empty)
                                 {
                                     labelsMap[i, j].Text = labelsMap[i, k].Text;
+                                    labelsMap[i, j].BackColor = GetColorByValue(labelsMap[i, j].Text);
                                     labelsMap[i, k].Text = string.Empty;
+                                    labelsMap[i, k].BackColor = GetColorByValue(labelsMap[i, k].Text);
                                     break;
                                 }
                             }
@@ -158,7 +164,9 @@ namespace _2048WinFormsApp
                                         var number = int.Parse(labelsMap[i, j].Text);
                                         score += number * 2;
                                         labelsMap[i, j].Text = (number * 2).ToString();
+                                        labelsMap[i, j].BackColor = GetColorByValue(labelsMap[i, j].Text);
                                         labelsMap[i, k].Text = string.Empty;
+                                        labelsMap[i, k].BackColor = GetColorByValue(labelsMap[i, k].Text);
                                     }
                                     break;
                                 }
@@ -177,7 +185,9 @@ namespace _2048WinFormsApp
                                 if (labelsMap[i, k].Text != string.Empty)
                                 {
                                     labelsMap[i, j].Text = labelsMap[i, k].Text;
+                                    labelsMap[i, j].BackColor = GetColorByValue(labelsMap[i, j].Text);
                                     labelsMap[i, k].Text = string.Empty;
+                                    labelsMap[i, k].BackColor = GetColorByValue(labelsMap[i, k].Text);
                                     break;
                                 }
                             }
@@ -202,7 +212,9 @@ namespace _2048WinFormsApp
                                         var number = int.Parse(labelsMap[i, j].Text);
                                         score += number * 2;
                                         labelsMap[i, j].Text = (number * 2).ToString();
+                                        labelsMap[i, j].BackColor = GetColorByValue(labelsMap[i, j].Text);
                                         labelsMap[k, j].Text = string.Empty;
+                                        labelsMap[k, j].BackColor = GetColorByValue(labelsMap[k, j].Text);
                                     }
                                     break;
                                 }
@@ -221,7 +233,9 @@ namespace _2048WinFormsApp
                                 if (labelsMap[k, j].Text != string.Empty)
                                 {
                                     labelsMap[i, j].Text = labelsMap[k, j].Text;
+                                    labelsMap[i, j].BackColor = GetColorByValue(labelsMap[i, j].Text);
                                     labelsMap[k, j].Text = string.Empty;
+                                    labelsMap[k, j].BackColor = GetColorByValue(labelsMap[k, j].Text);
                                     break;
                                 }
                             }
@@ -246,7 +260,9 @@ namespace _2048WinFormsApp
                                         var number = int.Parse(labelsMap[i, j].Text);
                                         score += number * 2;
                                         labelsMap[i, j].Text = (number * 2).ToString();
+                                        labelsMap[i, j].BackColor = GetColorByValue(labelsMap[i, j].Text);
                                         labelsMap[k, j].Text = string.Empty;
+                                        labelsMap[k, j].BackColor = GetColorByValue(labelsMap[k, j].Text);
                                     }
                                     break;
                                 }
@@ -265,7 +281,9 @@ namespace _2048WinFormsApp
                                 if (labelsMap[k, j].Text != string.Empty)
                                 {
                                     labelsMap[i, j].Text = labelsMap[k, j].Text;
+                                    labelsMap[i, j].BackColor = GetColorByValue(labelsMap[i, j].Text);
                                     labelsMap[k, j].Text = string.Empty;
+                                    labelsMap[k, j].BackColor = GetColorByValue(labelsMap[k, j].Text);
                                     break;
                                 }
                             }
@@ -303,6 +321,37 @@ namespace _2048WinFormsApp
                 }
             }
             return true;
+        }
+        private bool FinalScore()
+        {
+            for (int i = 0; i < mapSize; i++)
+            {
+                for (int j = 0; j < mapSize; j++)
+                {
+                    if (int.Parse(labelsMap[i, j].Text) == 2048)
+                        return true;
+                }
+            }
+            return false;
+        }
+
+        private Color GetColorByValue(string value)
+        {
+            switch (value)
+            {
+                case "2": return Color.LightYellow;
+                case "4": return Color.LightGoldenrodYellow;
+                case "8": return Color.Orange;
+                case "16": return Color.DarkOrange;
+                case "32": return Color.OrangeRed;
+                case "64": return Color.Red;
+                case "128": return Color.Purple;
+                case "256": return Color.BlueViolet;
+                case "512": return Color.DeepSkyBlue;
+                case "1024": return Color.Gold;
+                case "2048": return Color.GreenYellow;
+                default: return SystemColors.ButtonShadow; // для пустых или других значений
+            }
         }
     }
 }
