@@ -1,3 +1,6 @@
+using _2048ClassLibrery;
+using System.ComponentModel;
+
 namespace _2048WinFormsApp
 {
     public partial class MainForm : Form
@@ -6,6 +9,9 @@ namespace _2048WinFormsApp
         private Label[,] labelsMap;
         private static Random random = new Random();
         private int score = 0;
+        private User user;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public string UserName { get; set; }
         public MainForm()
         {
             InitializeComponent();
@@ -13,6 +19,7 @@ namespace _2048WinFormsApp
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            user = new User(UserName);
             initMap();
             GenerateNumber();
             ShowScore();
@@ -41,12 +48,12 @@ namespace _2048WinFormsApp
         {
             while (true) // подумать как избавиться от бесконечного цикла, т.к. может не повести и будет большое кол-во итераций
             {
+                var endGame = AllLabelsFull();
                 var randomNumberLabel = random.Next(mapSize * mapSize);
                 var indexRow = randomNumberLabel / mapSize;
                 var indexColumn = randomNumberLabel % mapSize;
                 if (labelsMap[indexRow, indexColumn].Text == string.Empty)
                 {
-                    //нужно рандомно добавлять либо 2 либо 4
                     if (random.NextDouble() < 0.75)
                     {
                         labelsMap[indexRow, indexColumn].Text = "2";
@@ -54,6 +61,22 @@ namespace _2048WinFormsApp
                     else
                     {
                         labelsMap[indexRow, indexColumn].Text = "4";
+                    }
+                    break;
+                }
+                if (endGame)
+                {
+                    user.Score = score.ToString();
+                    UserStorage.Save(user);
+                    DialogResult result = MessageBox.Show("У вас закончились ходы.Вы хотите перезапустить игру?", "Вы проиграли", MessageBoxButtons.YesNo);
+
+                    if (result == DialogResult.Yes)
+                    {
+                        Application.Restart();
+                    }
+                    else
+                    {
+                        Application.Exit();
                     }
                     break;
                 }
@@ -265,7 +288,21 @@ namespace _2048WinFormsApp
         }
         private void выходToolStripMenuItem_Click(object sender, EventArgs e)
         {
+
             Application.Exit();
+        }
+
+        private bool AllLabelsFull()
+        {
+            for (int i = 0; i < mapSize; i++)
+            {
+                for (int j = 0;  j < mapSize; j++)
+                {
+                    if (string.IsNullOrEmpty(labelsMap[i, j].Text))
+                        return false;
+                }
+            }
+            return true;
         }
     }
 }
