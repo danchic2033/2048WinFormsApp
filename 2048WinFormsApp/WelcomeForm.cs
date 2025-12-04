@@ -19,10 +19,24 @@ namespace _2048WinFormsApp
 
         private void startGameButton_Click(object sender, EventArgs e)
         {
-            if (nameTextBox.Text != string.Empty)
+            if (int.Parse(mapSizeTextBox.Text) == 1)
+            {
+                MessageBox.Show("Введите одно число, больше 1");
+                return;
+            }
+            try
+            {
+                int number = int.Parse(mapSizeTextBox.Text);
+            }
+            catch (Exception)
+            {
+                MessageBox.Show("Введите одно число, больше 1");
+            }
+            if (nameTextBox.Text != string.Empty && mapSizeTextBox.Text != string.Empty)
             {
                 var gameForm = new MainForm();
                 gameForm.UserName = nameTextBox.Text;
+                gameForm.mapSize = int.Parse(mapSizeTextBox.Text);
                 gameForm.ShowDialog();
                 this.Close();
             }

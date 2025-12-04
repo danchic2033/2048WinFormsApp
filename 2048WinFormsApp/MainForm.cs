@@ -5,7 +5,7 @@ namespace _2048WinFormsApp
 {
     public partial class MainForm : Form
     {
-        private const int mapSize = 4;
+        public int mapSize;
         private Label[,] labelsMap;
         private static Random random = new Random();
         private int score = 0;
