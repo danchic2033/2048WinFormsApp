@@ -47,7 +47,14 @@ namespace _2048WinFormsApp
                 if (labelsMap[indexRow, indexColumn].Text == string.Empty)
                 {
                     //нужно рандомно добавлять либо 2 либо 4
-                    labelsMap[indexRow, indexColumn].Text = "2";
+                    if (random.NextDouble() < 0.75)
+                    {
+                        labelsMap[indexRow, indexColumn].Text = "2";
+                    }
+                    else
+                    {
+                        labelsMap[indexRow, indexColumn].Text = "4";
+                    }
                     break;
                 }
             }
